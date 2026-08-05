@@ -1,0 +1,6 @@
+{
+  "name": "TaskEasy",
+  "description": "Comprehensive Task Management System specification, workflow SOP, and QA checklist.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

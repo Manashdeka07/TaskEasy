@@ -1,0 +1,98 @@
+import React, { useState } from 'react';
+
+interface LoginPageProps {
+  onLogin: () => void;
+  logo?: string;
+}
+
+export default function LoginPage({ onLogin, logo = 'https://i.ibb.co/MDQGq1Nm/file-00000000f1088208a9ec994c86ab5c03.png' }: LoginPageProps) {
+  const [email, setEmail] = useState('admin@example.com');
+  const [password, setPassword] = useState('password123');
+  const [error, setError] = useState('');
+
+  const getDirectImageUrl = (val: string) => {
+    if (!val) return '';
+    if (val.includes('ibb.co/C5DMx90f') || val.includes('MDQGq1Nm')) {
+      return 'https://i.ibb.co/MDQGq1Nm/file-00000000f1088208a9ec994c86ab5c03.png';
+    }
+    if (val.includes('ibb.co/') && !val.includes('i.ibb.co')) {
+      const parts = val.split('ibb.co/');
+      const code = parts[1]?.split('/')[0];
+      if (code) {
+        return `https://i.ibb.co/${code}/image.png`;
+      }
+    }
+    return val;
+  };
+
+  const logoSrc = getDirectImageUrl(logo);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (email === 'admin@example.com' && password === 'password123') {
+      onLogin();
+    } else {
+      setError('Invalid credentials');
+    }
+  };
+
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-slate-50 p-4">
+      <div className="w-full max-w-sm bg-white p-8 rounded-2xl shadow-lg border border-slate-100">
+        <div className="mb-4 text-center flex flex-col items-center">
+          {logoSrc && (
+            <div className="h-24 w-full flex items-center justify-center">
+              <img 
+                src={logoSrc} 
+                alt="TaskEasy Logo" 
+                className="h-24 max-w-full object-contain"
+                referrerPolicy="no-referrer"
+                onError={(e) => {
+                  const fallback = 'https://i.ibb.co/MDQGq1Nm/file-00000000f1088208a9ec994c86ab5c03.png';
+                  if ((e.target as HTMLImageElement).src !== fallback) {
+                    (e.target as HTMLImageElement).src = fallback;
+                  }
+                }}
+              />
+            </div>
+          )}
+        </div>
+
+        {error && (
+          <p className="text-xs text-red-500 text-center font-bold mb-4">{error}</p>
+        )}
+
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <label className="block text-xs font-bold text-slate-700 mb-1">Email</label>
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-hidden"
+              required
+            />
+          </div>
+
+          <div>
+            <label className="block text-xs font-bold text-slate-700 mb-1">Password</label>
+            <input
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-hidden"
+              required
+            />
+          </div>
+
+          <button
+            type="submit"
+            className="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold rounded-lg transition-all shadow-md active:scale-95 cursor-pointer"
+          >
+            Login
+          </button>
+        </form>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,355 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Custom Neon Blue Palette mapping for all colors */
+  --color-indigo-50: #f0fdff;
+  --color-indigo-100: #e0faff;
+  --color-indigo-200: #bbf7ff;
+  --color-indigo-300: #7df0ff;
+  --color-indigo-400: #38bdf8;
+  --color-indigo-500: #0ea5e9;
+  --color-indigo-600: #0284c7;
+  --color-indigo-700: #0369a1;
+  --color-indigo-800: #044e7a;
+  --color-indigo-855: #003e63;
+  --color-indigo-900: #082f49;
+  --color-indigo-950: #021a2b;
+
+  --color-purple-50: #f0fdff;
+  --color-purple-100: #e0faff;
+  --color-purple-200: #bae6fd;
+  --color-purple-300: #38bdf8;
+  --color-purple-500: #0ea5e9;
+  --color-purple-600: #0284c7;
+  --color-purple-700: #0369a1;
+  --color-purple-800: #075985;
+  --color-purple-900: #0c4a6e;
+  --color-purple-950: #031e30;
+
+  --color-rose-50: #f0fdff;
+  --color-rose-100: #e0fdfa;
+  --color-rose-200: #b2f5ea;
+  --color-rose-300: #5fe7d9;
+  --color-rose-400: #29d8cd;
+  --color-rose-500: #06b6d4;
+  --color-rose-600: #0891b2;
+  --color-rose-700: #0e7490;
+  --color-rose-800: #155e75;
+  --color-rose-900: #164e63;
+  --color-rose-950: #082d37;
+
+  --color-amber-50: #f0fdff;
+  --color-amber-100: #bae6fd;
+  --color-amber-200: #7dd3fc;
+  --color-amber-500: #0ea5e9;
+  --color-amber-600: #0284c7;
+  --color-amber-700: #0369a1;
+  --color-amber-955: #034870;
+
+  --color-emerald-50: #ecfeff;
+  --color-emerald-100: #cffafe;
+  --color-emerald-200: #a5f3fc;
+  --color-emerald-500: #38bdf8;
+  --color-emerald-600: #0284c7;
+  --color-emerald-700: #0369a1;
+
+  --color-orange-50: #f0fdff;
+  --color-orange-100: #bae6fd;
+  --color-orange-200: #7dd3fc;
+  --color-orange-500: #0ea5e9;
+  --color-orange-600: #0284c7;
+  --color-orange-700: #0369a1;
+
+  --color-fuchsia-50: #f0fdff;
+  --color-fuchsia-100: #e0f2fe;
+  --color-fuchsia-500: #0ea5e9;
+  --color-fuchsia-600: #0284c7;
+  --color-fuchsia-700: #0369a1;
+
+  --color-violet-50: #f0fdff;
+  --color-violet-100: #e0f2fe;
+  --color-violet-500: #0284c7;
+  --color-violet-650: #0369a1;
+  --color-violet-700: #075985;
+
+  --color-red-50: #f0fdff;
+  --color-red-100: #bae6fd;
+  --color-red-500: #0ea5e9;
+  --color-red-600: #0284c7;
+  --color-red-700: #0369a1;
+}
+
+/* Custom Scrollbars: Always dark, visible, and persistent */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+  background-color: #1e293b; /* Slate 800 dark track background */
+}
+
+::-webkit-scrollbar-track {
+  background-color: #0f172a; /* Slate 900 trace core background */
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #0284c7; /* Neon Blue thumb */
+  border: 1px solid #1e293b;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #06b6d4; /* Hovered thumb color (glowing cyan) */
+}
+
+/* For Firefox compatibility */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #0284c7 #0f172a;
+}
+
+/* Real-world wraps and borders for tables to make them clear and easy to understand */
+table {
+  border-collapse: collapse !important;
+  width: 100% !important;
+}
+
+th {
+  background-color: #0369a1 !important; /* Indigo-700/vibrant blue bg */
+  color: #ffffff !important;
+  font-weight: 800 !important;
+  border: 1.5px solid #005682 !important;
+  padding: 10px 12px !important;
+  text-transform: uppercase !important;
+  font-size: 11px !important;
+}
+
+td {
+  border: 1.5px solid #bae6fd !important; /* Light neon blue borders */
+  padding: 10px 12px !important;
+  word-break: break-word !important;
+  overflow-wrap: break-word !important;
+  white-space: normal !important;
+}
+
+/* Force nice table wrapping inside parent cards */
+.table-responsive {
+  width: 100% !important;
+  overflow-x: auto !important;
+}
+
+/* Styling inputs, selects, and textareas to have clean, highly visible blue frames */
+input[type="text"],
+input[type="number"],
+input[type="date"],
+input[type="datetime-local"],
+input[type="email"],
+input[type="password"],
+select,
+textarea,
+.searchable-select-trigger {
+  border: 2px solid #0284c7 !important; /* Thick neon blue border wrapping */
+  border-radius: 8px !important;
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  padding: 8px 12px !important;
+  font-weight: 600 !important;
+  font-size: 13px !important;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05) !important;
+  transition: all 0.2s ease-in-out !important;
+}
+
+/* Hide native webkit calendar/down arrows so only custom small calendar icon is visible */
+
+input[type="date"] {
+  position: relative !important;
+  cursor: pointer !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+.searchable-select-trigger:focus,
+.searchable-select-trigger-open {
+  outline: none !important;
+  border-color: #06b6d4 !important; /* Bright cyan glow on active focus */
+  box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.25) !important;
+  background-color: #f0fdff !important;
+}
+
+/* Custom styled labels for pure form navigation clarity */
+label {
+  display: block !important;
+  font-weight: 750 !important;
+  color: #0369a1 !important;
+  font-size: 11px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  margin-bottom: 6px !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* GLOBAL CLASS-BASED DARK MODE STYLING OVERRIDES                             */
+/* -------------------------------------------------------------------------- */
+
+html.dark,
+.dark {
+  color-scheme: dark;
+}
+
+.dark body,
+.dark #root,
+.dark .min-h-screen {
+  background-color: #0f172a !important;
+  color: #f1f5f9 !important;
+}
+
+.dark main {
+  background-color: #0b0f19 !important;
+  color: #f1f5f9 !important;
+}
+
+/* Headers, side menus, navigation sidebars and headers */
+.dark header {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+  color: #f8fafc !important;
+}
+
+.dark header .bg-indigo-50\/40 {
+  background-color: #334155 !important;
+  border-color: #475569 !important;
+  color: #ffffff !important;
+}
+
+.dark header h1,
+.dark header h2 {
+  color: #ffffff !important;
+}
+
+/* Sidebar lists and sub-tab panels */
+.dark aside,
+.dark #mobile-drawer-sidebar {
+  background-color: #111827 !important;
+  border-color: #334155 !important;
+  color: #f1f5f9 !important;
+}
+
+.dark .bg-slate-50,
+.dark .bg-slate-100,
+.dark .bg-slate-100\/45,
+.dark .bg-slate-100\/40 {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+.dark .bg-white {
+  background-color: #111827 !important;
+  border-color: #334155 !important;
+  color: #f1f5f9 !important;
+}
+
+/* Card layout border adjustments */
+.dark .border-slate-200,
+.dark .border-slate-150,
+.dark .border-slate-100,
+.dark .border {
+  border-color: #334155 !important;
+}
+
+/* Form, buttons, and badges */
+.dark select,
+.dark input[type="text"],
+.dark input[type="number"],
+.dark input[type="date"],
+.dark input[type="datetime-local"],
+.dark input[type="email"],
+.dark input[type="password"],
+.dark textarea,
+.dark .searchable-select-trigger {
+  background-color: #1e293b !important;
+  color: #f8fafc !important;
+  border-color: #0284c7 !important;
+}
+
+.dark input:focus,
+.dark select:focus,
+.dark textarea:focus {
+  background-color: #0f172a !important;
+  border-color: #06b6d4 !important;
+}
+
+.dark label {
+  color: #38bdf8 !important;
+}
+
+/* Tables in Dark Mode */
+.dark th {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+  color: #f8fafc !important;
+}
+
+.dark td {
+  border-color: #334155 !important;
+  background-color: #111827 !important;
+  color: #e2e8f0 !important;
+}
+
+.dark tr:hover td {
+  background-color: #1e293b !important;
+}
+
+/* Dynamic text colors inside tables */
+.dark .text-slate-900,
+.dark .text-slate-800,
+.dark .text-slate-700,
+.dark .text-slate-650,
+.dark .text-slate-600 {
+  color: #f1f5f9 !important;
+}
+
+.dark .text-slate-500,
+.dark .text-slate-450,
+.dark .text-slate-400 {
+  color: #9cb3ca !important;
+}
+
+.dark .text-indigo-950,
+.dark .text-indigo-900,
+.dark .text-indigo-855 {
+  color: #38bdf8 !important;
+}
+
+/* Glowing text modifications for charts and dashboards */
+.dark text {
+  fill: #e2e8f0 !important;
+}
+
+.dark .bg-indigo-50\/45 {
+  background-color: #1e293b !important;
+}
+
+.dark .bg-emerald-50 {
+  background-color: #064e3b !important;
+  color: #6ee7b7 !important;
+}
+
+.dark .bg-rose-50 {
+  background-color: #4c0519 !important;
+  color: #fca5a5 !important;
+}
+
+.dark .bg-amber-50 {
+  background-color: #78350f !important;
+  color: #fcd34d !important;
+}
+
+.dark .bg-blue-50 {
+  background-color: #1e3a8a !important;
+  color: #93c5fd !important;
+}
+
