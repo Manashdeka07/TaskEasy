@@ -1528,14 +1528,14 @@ export default function SimpleTasksTab({
                              <span className={`font-extrabold transition-colors leading-snug text-[13px] ${textPri}`}>{formatTaskTitle(task.title)}</span>
                              <div className="flex flex-wrap items-center gap-2">
                                {task.firm && (
-                                 <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1 uppercase tracking-wide">
-                                   <Briefcase className="h-3 w-3 shrink-0 text-slate-400" />
+                                 <span className="text-[10px] font-extrabold text-cyan-800 flex items-center gap-1 uppercase tracking-wide">
+                                   <Briefcase className="h-3 w-3 shrink-0 text-cyan-600" />
                                    {task.firm}
                                  </span>
                                )}
                                {task.category && (
-                                 <span className="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1 uppercase tracking-wide">
-                                   <Layers className="h-3 w-3 shrink-0 text-emerald-500" />
+                                 <span className="text-[10px] font-extrabold text-emerald-700 flex items-center gap-1 uppercase tracking-wide">
+                                   <Layers className="h-3 w-3 shrink-0 text-emerald-600" />
                                    {task.category}
                                  </span>
                                )}
@@ -1543,11 +1543,11 @@ export default function SimpleTasksTab({
                            </div>
                            <div className="flex flex-col items-end gap-1 shrink-0">
                              {task.dueDate ? (
-                               <span className="text-[10px] font-black text-rose-650 dark:text-rose-450 font-mono tracking-wide uppercase">
+                               <span className="text-[10px] font-black text-rose-700 font-mono tracking-wide uppercase">
                                  Due: {formatDate(task.dueDate)}
                                </span>
                              ) : (
-                               <span className="text-[10px] font-black text-slate-500 dark:text-slate-400 font-mono tracking-wide uppercase">
+                               <span className="text-[10px] font-black text-slate-800 font-mono tracking-wide uppercase">
                                  No Due Date
                                </span>
                              )}
@@ -1640,14 +1640,14 @@ export default function SimpleTasksTab({
                              <span className={`font-extrabold transition-colors leading-snug text-[13px] ${textPri}`}>{formatTaskTitle(task.title)}</span>
                              <div className="flex flex-wrap items-center gap-2">
                                {task.firm && (
-                                 <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1 uppercase tracking-wide">
-                                   <Briefcase className="h-3 w-3 shrink-0 text-slate-400" />
+                                 <span className="text-[10px] font-extrabold text-cyan-800 flex items-center gap-1 uppercase tracking-wide">
+                                   <Briefcase className="h-3 w-3 shrink-0 text-cyan-600" />
                                    {task.firm}
                                  </span>
                                )}
                                {task.assignees && task.assignees.length > 0 && (
-                                 <span className="text-[10px] font-semibold text-blue-600 dark:text-blue-400 flex items-center gap-1 uppercase tracking-wide">
-                                   <UserIcon className="h-3 w-3 shrink-0 text-blue-500" />
+                                 <span className="text-[10px] font-extrabold text-blue-700 flex items-center gap-1 uppercase tracking-wide">
+                                   <UserIcon className="h-3 w-3 shrink-0 text-blue-600" />
                                    {task.assignees.join(', ')}
                                  </span>
                                )}
@@ -1655,11 +1655,11 @@ export default function SimpleTasksTab({
                            </div>
                            <div className="flex flex-col items-end gap-1 shrink-0">
                              {task.dueDate ? (
-                               <span className="text-[10px] font-black text-rose-650 dark:text-rose-450 font-mono tracking-wide uppercase">
+                               <span className="text-[10px] font-black text-rose-700 font-mono tracking-wide uppercase">
                                  Due: {formatDate(task.dueDate)}
                                </span>
                              ) : (
-                               <span className="text-[10px] font-black text-slate-500 dark:text-slate-400 font-mono tracking-wide uppercase">
+                               <span className="text-[10px] font-black text-slate-800 font-mono tracking-wide uppercase">
                                  No Due Date
                                </span>
                              )}
@@ -1716,33 +1716,49 @@ export default function SimpleTasksTab({
                       >
                         {/* Card Header: Task Title */}
                         <div className="border-b border-slate-200/80 pb-2">
-                          <h3 className="font-extrabold text-slate-900 block text-sm leading-snug">
+                          <h3 className={`font-extrabold block text-sm leading-snug ${
+                            task.priority === 'High' 
+                              ? 'text-[#E63946]' 
+                              : task.priority === 'Medium' 
+                              ? 'text-[#b25b18]' 
+                              : 'text-[#2A9D8F]'
+                          }`}>
                             {formatTaskTitle(task.title)}
                           </h3>
                         </div>
 
-                        {/* Category, Due Date & Assignees in same line */}
-                        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-slate-900 font-bold py-1 border-b border-slate-100 select-none">
-                          <span className="px-1.5 py-0.5 rounded bg-indigo-50 border border-indigo-150 text-indigo-900 text-[10px] font-black uppercase shrink-0">
+                        {/* Firm, Category, Due Date & Assignees */}
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 text-[11px] font-bold py-1.5 border-b border-slate-100 select-none">
+                          {task.firm && (
+                            <>
+                              <span className="text-[10.5px] font-extrabold text-cyan-800 flex items-center gap-1 uppercase tracking-wide shrink-0">
+                                <Briefcase className="h-3 w-3 text-cyan-600 shrink-0" />
+                                {task.firm}
+                              </span>
+                              <span className="text-slate-400 font-black shrink-0">•</span>
+                            </>
+                          )}
+                          <span className="text-[10.5px] font-extrabold text-emerald-700 flex items-center gap-1 uppercase tracking-wide shrink-0">
+                            <Layers className="h-3 w-3 text-emerald-600 shrink-0" />
                             {task.category}
                           </span>
-                          <span className="text-slate-300 shrink-0">•</span>
-                          <span className={`inline-flex items-center gap-1 font-mono font-bold shrink-0 ${matchesOverdue ? 'text-rose-600' : 'text-slate-900'}`}>
-                            <Calendar className="h-3.5 w-3.5" />
-                            <span>Due: {formatDate(task.dueDate)}</span>
-                            {matchesOverdue && <span className="text-[8px] bg-rose-50 border border-rose-100 px-0.5 rounded text-rose-700 font-extrabold ml-0.5 animate-pulse">LATE</span>}
+                          <span className="text-slate-400 font-black shrink-0">•</span>
+                          <span className={`inline-flex items-center gap-1 font-mono shrink-0 text-[10.5px] uppercase ${matchesOverdue ? 'text-rose-700 font-black' : 'text-rose-700 font-extrabold'}`}>
+                            <Calendar className="h-3.5 w-3.5 text-rose-600 shrink-0" />
+                            <span>DUE: {formatDate(task.dueDate)}</span>
+                            {matchesOverdue && <span className="text-[8px] bg-rose-50 border border-rose-200 px-0.5 rounded text-rose-700 font-extrabold ml-0.5 animate-pulse">LATE</span>}
                           </span>
-                          <span className="text-slate-300 shrink-0">•</span>
-                          <span className="inline-flex items-center gap-1 text-slate-900 font-bold shrink-0">
-                            <Users className="h-3.5 w-3.5 text-slate-500 shrink-0" />
-                            <span>Assignee: {task.assignees && task.assignees.length > 0 ? task.assignees.join(', ') : <span className="italic text-slate-800 font-normal">None</span>}</span>
+                          <span className="text-slate-400 font-black shrink-0">•</span>
+                          <span className="inline-flex items-center gap-1 text-blue-700 font-extrabold shrink-0 uppercase text-[10.5px]">
+                            <UserIcon className="h-3.5 w-3.5 text-blue-600 shrink-0" />
+                            <span>ASSIGNEE: {task.assignees && task.assignees.length > 0 ? task.assignees.join(', ') : <span className="italic text-slate-700 font-medium">None</span>}</span>
                           </span>
                         </div>
 
                         {/* Notes / Remarks */}
                         {task.remarks && task.remarks.trim() !== '' && (
-                          <div className="text-[11px] bg-slate-50 p-2 rounded-lg border border-slate-200 text-slate-900 leading-snug whitespace-pre-wrap break-words font-medium">
-                            <span className="font-extrabold text-[9px] uppercase text-slate-900 block tracking-wider mb-0.5">Notes:</span>
+                          <div className="text-[11px] bg-slate-50/80 p-2 rounded-lg border border-slate-200 text-slate-900 leading-snug whitespace-pre-wrap break-words font-semibold">
+                            <span className="font-extrabold text-[9px] uppercase text-indigo-700 block tracking-wider mb-0.5">Notes:</span>
                             {task.remarks}
                           </div>
                         )}
@@ -2474,7 +2490,13 @@ export default function SimpleTasksTab({
                   <tbody>
                     <tr>
                       <td className="bg-slate-100/90 font-black text-slate-900 text-left px-3 py-2 border border-slate-200 uppercase tracking-wider text-[10px] select-none whitespace-nowrap w-28 shrink-0">Task</td>
-                      <td className="font-extrabold text-slate-900 px-3 py-2 border border-slate-200 leading-normal">{formatTaskTitle(gridDetailsTask.title)}</td>
+                      <td className={`font-extrabold px-3 py-2 border border-slate-200 leading-normal ${
+                        gridDetailsTask.priority === 'High' 
+                          ? 'text-[#E63946]' 
+                          : gridDetailsTask.priority === 'Medium' 
+                          ? 'text-[#b25b18]' 
+                          : 'text-[#2A9D8F]'
+                      }`}>{formatTaskTitle(gridDetailsTask.title)}</td>
                     </tr>
                     <tr>
                       <td className="bg-slate-100/90 font-black text-slate-900 text-left px-3 py-2 border border-slate-200 uppercase tracking-wider text-[10px] select-none whitespace-nowrap w-28 shrink-0">Customer</td>
