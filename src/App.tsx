@@ -1373,9 +1373,7 @@ export default function App() {
     newStatus: string,
     remarks: string,
     updaterName: string,
-    updatePhotoUrl?: string,
     minutes?: string,
-    updateMultiplePhotos?: string[],
     nextActionDate?: string
   ) => {
     // Update task status
@@ -1387,8 +1385,6 @@ export default function App() {
               status: newStatus,
               lastUpdateDate: todayStr + ' 14:15',
               lastUpdateRemarks: remarks,
-              lastUpdatePhotoUrl: updatePhotoUrl || t.lastUpdatePhotoUrl,
-              lastUpdateMultiplePhotos: updateMultiplePhotos || t.lastUpdateMultiplePhotos,
               nextActionDate: newStatus === 'Completed' ? undefined : (nextActionDate !== undefined ? nextActionDate : t.nextActionDate),
             }
           : t
@@ -1404,8 +1400,6 @@ export default function App() {
       status: newStatus,
       remarks: remarks,
       minutes,
-      updatePhotoUrl,
-      updateMultiplePhotos,
       nextActionDate: newStatus === 'Completed' ? undefined : nextActionDate,
     };
     setSimpleLogs([ ...simpleLogs, logObj ]);

@@ -201,9 +201,7 @@ export const initialSimpleTasks: SimpleTask[] = [
     dueDate: '2026-05-30',
     status: 'In Progress',
     lastUpdateDate: '2026-05-28 10:00',
-    lastUpdateRemarks: 'Initial checking in progress.',
-    photoUrl: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=150&q=80',
-    lastUpdatePhotoUrl: 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=150&q=80'
+    lastUpdateRemarks: 'Initial checking in progress.'
   },
   {
     id: 'T2',
@@ -482,7 +480,7 @@ export const initialSimpleTasks: SimpleTask[] = [
     owner: 'Manash Das',
     category: 'Compliance',
     assignees: ['Pooja Hegde'],
-    remarks: 'Review CSR fund spending receipts, verify project execution photos, and compile compliance audit logs.',
+    remarks: 'Review CSR fund spending receipts, verify project execution, and compile compliance audit logs.',
     priority: 'Low',
     date: '2026-06-28',
     dueDate: '2026-07-12',

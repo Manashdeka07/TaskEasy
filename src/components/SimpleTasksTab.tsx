@@ -16,7 +16,6 @@ import {
   CheckCircle2, 
   SlidersHorizontal, 
   ChevronRight,
-  Image as ImageIcon,
   FileDown,
   User as UserIcon,
   Users,
@@ -72,9 +71,7 @@ interface SimpleTasksTabProps {
     newStatus: string,
     remarks: string,
     updaterName: string,
-    updatePhotoUrl?: string,
     minutes?: string,
-    updateMultiplePhotos?: string[],
     nextActionDate?: string
   ) => void;
   onEditTask: (t: SimpleTask) => void;
@@ -168,10 +165,6 @@ export default function SimpleTasksTab({
   const [showUpdateModal, setShowUpdateModal] = useState(false);
   const [selectedTask, setSelectedTask] = useState<SimpleTask | null>(null);
   const [modalError, setModalError] = useState<string | null>(null);
-  
-  // Interactive full-screen image viewer state
-  const [viewingPhotoUrl, setViewingPhotoUrl] = useState<string | null>(null);
-  const [viewingPhotoIndex, setViewingPhotoIndex] = useState<number>(0);
 
   // New task form fields
   const [newTitle, setNewTitle] = useState('');
@@ -182,16 +175,11 @@ export default function SimpleTasksTab({
   const [newPriority, setNewPriority] = useState<'Low' | 'Medium' | 'High'>('Medium');
   const [newDueDate, setNewDueDate] = useState('');
   const [newOwner, setNewOwner] = useState(currentUser.name);
-  
-  // Task media upload storage (Base64 conversion)
-  const [taskPhotos, setTaskPhotos] = useState<string[]>([]);
 
   // Update task form fields
   const [updateStatus, setUpdateStatus] = useState('');
   const [updateRemarks, setUpdateRemarks] = useState('');
   const [updateMinutes, setUpdateMinutes] = useState('');
-  const [updatePhoto, setUpdatePhoto] = useState<string>('');
-  const [updatePhotos, setUpdatePhotos] = useState<string[]>([]);
   const [updateNextActionDate, setUpdateNextActionDate] = useState('');
 
   // Edit task states
@@ -226,7 +214,6 @@ export default function SimpleTasksTab({
   const [editPriority, setEditPriority] = useState<'Low' | 'Medium' | 'High'>('Medium');
   const [editDueDate, setEditDueDate] = useState('');
   const [editOwner, setEditOwner] = useState('');
-  const [editPhotos, setEditPhotos] = useState<string[]>([]);
 
   // History states
   const [showHistoryModal, setShowHistoryModal] = useState(false);
@@ -314,24 +301,6 @@ export default function SimpleTasksTab({
     ];
   }, []);
 
-  // Media helper for base64 encoding files
-  const handleMediaUpload = (
-    e: React.ChangeEvent<HTMLInputElement>,
-    type: 'photo' | 'pdf',
-    setBase64: (val: string) => void,
-    setFilename?: (val: string) => void
-  ) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      if (setFilename) setFilename(file.name);
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        setBase64(reader.result as string);
-      };
-      reader.readAsDataURL(file);
-    }
-  };
-
   const handleOpenEdit = (task: SimpleTask) => {
     setEditingTask(task);
     setEditTitle(formatTaskTitle(task.title));
@@ -342,7 +311,6 @@ export default function SimpleTasksTab({
     setEditPriority(task.priority);
     setEditDueDate(task.dueDate);
     setEditOwner(task.owner);
-    setEditPhotos(task.photoUrl ? task.photoUrl.split('|') : []);
     setModalError(null);
     setShowEditModal(true);
   };
@@ -368,7 +336,6 @@ export default function SimpleTasksTab({
       priority: editPriority,
       dueDate: editDueDate,
       owner: editOwner,
-      photoUrl: editPhotos.join('|') || editingTask.photoUrl,
     };
     onEditTask(updated);
     setShowEditModal(false);
@@ -405,8 +372,6 @@ export default function SimpleTasksTab({
     setUpdateStatus(initialStatus);
     setUpdateRemarks('');
     setUpdateMinutes('');
-    setUpdatePhoto('');
-    setUpdatePhotos([]);
     setUpdateNextActionDate(task.nextActionDate || '');
     setShowUpdateModal(true);
   };
@@ -438,8 +403,6 @@ export default function SimpleTasksTab({
       status: statuses[0]?.name || 'Not Yet Started',
       lastUpdateDate: todayStr + ' 12:00',
       lastUpdateRemarks: '',
-      photoUrl: taskPhotos.length > 0 ? taskPhotos.join('|') : undefined,
-      multiplePhotos: taskPhotos,
     };
 
     onAddTask(taskObj);
@@ -453,7 +416,6 @@ export default function SimpleTasksTab({
     setNewPriority('Medium');
     setNewDueDate('');
     setNewOwner(currentUser.name);
-    setTaskPhotos([]);
     setShowCreateModal(false);
   };
 
@@ -474,9 +436,7 @@ export default function SimpleTasksTab({
       updateStatus, 
       updateRemarks || 'Status updated.', 
       currentUser.name,
-      updatePhoto || undefined,
       updateMinutes || undefined,
-      updatePhotos,
       updateStatus !== 'Completed' ? (updateNextActionDate || undefined) : undefined
     );
     setShowUpdateModal(false);
@@ -924,7 +884,6 @@ export default function SimpleTasksTab({
                     <ArrowUpDown className="h-3 w-3 text-slate-400 shrink-0" />
                   </div>
                 </th>
-                <th className="border border-slate-700 px-4 py-3 font-extrabold text-center uppercase whitespace-normal break-words w-24">Photo</th>
                 <th 
                   onClick={() => setTaskSort({ key: 'owner', dir: taskSort.key === 'owner' && taskSort.dir === 'asc' ? 'desc' : 'asc' })}
                   className="border border-slate-700 px-4 py-3 cursor-pointer hover:bg-slate-800 transition-colors uppercase whitespace-normal break-words w-32"
@@ -963,7 +922,6 @@ export default function SimpleTasksTab({
                     <ArrowUpDown className="h-3.5 w-3.5 text-indigo-950 shrink-0" />
                   </div>
                 </th>
-                <th className="border border-slate-700 px-4 py-3 font-black text-center uppercase whitespace-normal break-words bg-indigo-100/70 text-indigo-950 w-28">Update Photo</th>
                 <th className="border border-slate-700 px-4 py-3 font-black text-center uppercase whitespace-normal break-words bg-indigo-100/70 text-indigo-950 w-28">Total Minutes</th>
                 <th className="md:sticky md:right-0 z-20 border border-slate-700 bg-[#1e293b] px-4 py-3 text-right uppercase whitespace-normal break-words w-28 md:shadow-[-4px_0_4px_-2px_rgba(0,0,0,0.15)]">Actions</th>
               </tr>
@@ -1039,26 +997,6 @@ export default function SimpleTasksTab({
                         </div>
                       </td>
 
-                      {/* Photo column */}
-                      <td className="border border-slate-200 px-4 py-3.5 text-center whitespace-normal break-words">
-                        {task.photoUrl ? (
-                          <button 
-                            type="button" 
-                            onClick={() => setViewingPhotoUrl(task.photoUrl!)}
-                            className="inline-flex items-center space-x-0.5 hover:scale-110 transition-transform cursor-pointer outline-hidden border-none bg-transparent"
-                          >
-                            <img 
-                              src={task.photoUrl} 
-                              alt="Task thumbnail" 
-                              className="h-8 w-8 rounded object-cover shadow-xs border border-slate-200" 
-                              referrerPolicy="no-referrer"
-                            />
-                          </button>
-                        ) : (
-                          <span className="text-slate-900 italic text-[10px] font-semibold">No Photo</span>
-                        )}
-                      </td>
-
                       {/* Owner column */}
                       <td className="border border-slate-200 px-4 py-3.5 text-slate-950 font-extrabold whitespace-normal break-words">
                         {task.owner}
@@ -1087,31 +1025,6 @@ export default function SimpleTasksTab({
                       {/* NEXT ACTION DATE column */}
                       <td className="border border-slate-200 px-4 py-3.5 text-center whitespace-nowrap bg-indigo-50/45 font-mono font-extrabold text-indigo-950 animate-fadeIn">
                         {task.nextActionDate ? formatDate(task.nextActionDate) : <span className="text-slate-900 italic font-semibold">-</span>}
-                      </td>
-
-                      {/* UPDATE PHOTO column */}
-                      <td className="border border-slate-200 px-4 py-3.5 text-center whitespace-nowrap bg-indigo-50/45">
-                        {task.lastUpdateMultiplePhotos && task.lastUpdateMultiplePhotos.length > 0 ? (
-                          <button 
-                            type="button" 
-                            onClick={() => setViewingPhotoUrl(task.lastUpdateMultiplePhotos!.join('|'))}
-                            className="relative inline-flex items-center hover:scale-110 transition-transform cursor-pointer group outline-hidden border-none bg-transparent"
-                          >
-                            <img 
-                              src={task.lastUpdateMultiplePhotos[0]} 
-                              alt="Report thumbnail" 
-                              className="h-8 w-8 rounded object-cover shadow-xs border border-indigo-200 bg-white" 
-                              referrerPolicy="no-referrer"
-                            />
-                            {task.lastUpdateMultiplePhotos.length > 1 && (
-                              <span className="absolute -top-1 -right-1 bg-indigo-600 text-white text-[8px] font-extrabold h-4 px-1 rounded-full flex items-center justify-center min-w-4 border border-white z-10 shadow-xs">
-                                +{task.lastUpdateMultiplePhotos.length - 1}
-                              </span>
-                            )}
-                          </button>
-                        ) : (
-                          <span className="text-slate-350 italic text-[10px]">No Photo</span>
-                        )}
                       </td>
 
                       {/* TOTAL MINUTES column */}
@@ -1452,7 +1365,6 @@ export default function SimpleTasksTab({
                     </div>
                   </th>
                   <th className="border border-slate-700 px-4 py-3 uppercase whitespace-normal break-words">Update REMARKS</th>
-                  <th className="border border-slate-700 px-4 py-3 text-center uppercase w-28 whitespace-normal break-words">UPDATED PHOTO</th>
                   <th className="border border-slate-700 px-4 py-3 text-right uppercase w-24 whitespace-normal break-words">Actions</th>
                 </tr>
               </thead>
@@ -1497,43 +1409,6 @@ export default function SimpleTasksTab({
                             </div>
                           )}
                         </td>
-                      <td className="border border-slate-200 px-4 py-3 text-center">
-                        {log.updateMultiplePhotos && log.updateMultiplePhotos.length > 0 ? (
-                          <button 
-                             type="button" 
-                             onClick={() => setViewingPhotoUrl(log.updateMultiplePhotos!.join('|'))}
-                             className="relative inline-flex items-center outline-hidden hover:scale-105 transition-transform"
-                          >
-                            <img 
-                              src={log.updateMultiplePhotos[0]} 
-                              alt="Upload preview" 
-                              className="h-7 w-7 rounded object-cover shadow-xs border border-indigo-200 bg-white"
-                              referrerPolicy="no-referrer"
-                            />
-                            {log.updateMultiplePhotos.length > 1 && (
-                              <span className="absolute -top-1 -right-1 bg-indigo-600 text-white text-[8px] font-extrabold h-4 px-1 rounded-full flex items-center justify-center min-w-4 border border-white z-10 shadow-xs">
-                                +{log.updateMultiplePhotos.length - 1}
-                              </span>
-                            )}
-                          </button>
-                        ) : log.updatePhotoUrl ? (
-                          <button 
-                             type="button" 
-                             onClick={() => setViewingPhotoUrl(log.updatePhotoUrl!)}
-                             className="inline-flex items-center space-x-1 outline-hidden hover:scale-105 transition-transform"
-                          >
-                            <img 
-                              src={log.updatePhotoUrl} 
-                              alt="Upload preview" 
-                              className="h-7 w-7 rounded object-cover shadow-xs border border-indigo-200"
-                              referrerPolicy="no-referrer"
-                            />
-                            <Eye className="h-3.5 w-3.5 text-indigo-600" />
-                          </button>
-                        ) : (
-                          <span className="text-slate-355 italic">-</span>
-                        )}
-                      </td>
                       <td className="border border-slate-200 px-4 py-3 text-right">
                         {onDeleteLog && (
                           <button
@@ -1933,38 +1808,6 @@ export default function SimpleTasksTab({
     </div>
   )}
 
-      {/* Full-screen Interactive Image Viewer Modal */}
-      {viewingPhotoUrl && (
-        <div className="fixed inset-0 bg-slate-950/85 flex items-center justify-center p-4 z-55 backdrop-blur-xs">
-          <div className="relative max-w-2xl w-full bg-slate-900 rounded-xl overflow-hidden shadow-2xl p-4 border border-slate-700 flex flex-col justify-between">
-            <button 
-              onClick={() => {
-                setViewingPhotoUrl(null);
-                setViewingPhotoIndex(0);
-              }}
-              className="absolute top-4 right-4 bg-slate-950/70 hover:bg-slate-950 text-white rounded-full p-2 cursor-pointer transition-colors z-10"
-              aria-label="Close photo view"
-            >
-              <X className="h-5 w-5" />
-            </button>
-            <div className="flex items-center justify-center min-h-[300px] h-[55vh] relative px-10 mt-6 select-none">
-              <img 
-                src={viewingPhotoUrl} 
-                alt="Full review illustration" 
-                className="max-w-full max-h-[50vh] object-contain rounded-lg shadow-md"
-                referrerPolicy="no-referrer"
-              />
-            </div>
-            
-            <div className="mt-4 flex flex-col items-center">
-              <div className="text-center text-xs text-slate-300 font-semibold font-mono">
-                Management Action Media Verification Console
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
       {/* Create Simple Task Modal (Admin-only restricted) */}
       {showCreateModal && (
         <div className="fixed inset-0 bg-slate-900/60 flex items-center justify-center sm:p-4 z-50 backdrop-blur-xs">
@@ -2088,57 +1931,7 @@ export default function SimpleTasksTab({
 
 
 
-                {/* 8. Photo & 9. PDF */}
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <label className="block font-bold text-slate-700 mb-1">Attach Photo</label>
-                    <div className="relative">
-                      <input
-                        type="file"
-                        accept="image/*"
-                        id="upload-task-photo"
-                        onChange={e => {
-                          const file = e.target.files?.[0];
-                          if (file) {
-                            const reader = new FileReader();
-                            reader.onloadend = () => {
-                              setTaskPhotos([reader.result as string]);
-                            };
-                            reader.readAsDataURL(file);
-                          }
-                        }}
-                        className="hidden"
-                      />
-                      <label 
-                        htmlFor="upload-task-photo"
-                        className="w-full cursor-pointer flex items-center justify-center space-x-1 px-3 py-2 border border-dashed border-slate-300 rounded-lg bg-slate-50 hover:bg-slate-100 transition-colors text-slate-600 text-[11px] font-bold h-[38px]"
-                      >
-                        <ImageIcon className="h-3.5 w-3.5" />
-                        <span>{taskPhotos.length > 0 ? 'Photo Ready' : 'Choose Photo'}</span>
-                      </label>
-                    </div>
-                  </div>
-                </div>
 
-                {/* Show short previews of files inside modal while creating */}
-                {taskPhotos.length > 0 && (
-                  <div className="p-2.5 bg-slate-50 border border-slate-150 rounded-lg flex flex-wrap gap-3 text-[10.5px]">
-                    {taskPhotos.map((photo, idx) => (
-                      <div key={idx} className="flex items-center space-x-1 bg-white p-1 rounded border border-slate-200">
-                        <img src={photo} className="h-5 w-5 object-cover rounded" alt={`Preview ${idx + 1}`} />
-                        <span className="text-slate-500 font-mono">Photo {idx + 1}</span>
-                        <button 
-                          type="button" 
-                          onClick={() => setTaskPhotos(prev => prev.filter((_, i) => i !== idx))}
-                          className="text-red-500 hover:text-red-700 font-extrabold px-1 cursor-pointer"
-                          title="Remove photo"
-                        >
-                          &times;
-                        </button>
-                      </div>
-                    ))}
-                  </div>
-                )}
 
                 {/* 10. Assignee */}
                 <div className="relative" ref={createAssigneeDropdownRef}>
@@ -2216,7 +2009,7 @@ export default function SimpleTasksTab({
         </div>
       )}
 
-      {/* Update Simple Task Modal with real Photos & PDF document uploads */}
+      {/* Update Simple Task Modal */}
       {showUpdateModal && selectedTask && (
         <div className="fixed inset-0 bg-slate-900/60 flex items-center justify-center sm:p-4 z-50 backdrop-blur-xs">
           <div className="bg-white w-full h-full sm:h-auto sm:max-h-[90vh] sm:max-w-md sm:rounded-xl overflow-hidden shadow-xl border border-slate-200 flex flex-col animate-scale-up">
@@ -2289,48 +2082,6 @@ export default function SimpleTasksTab({
                   className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 font-medium"
                 />
               </div>
-
-              <div className="grid grid-cols-2 gap-3 border-t pt-3.5">
-                <div>
-                  <label className="block font-bold text-slate-700 mb-1">UPDATE PHOTO</label>
-                  <input
-                    type="file"
-                    accept="image/*"
-                    id="upload-update-photo"
-                    onChange={e => {
-                      const file = e.target.files?.[0];
-                      if (file) {
-                        const reader = new FileReader();
-                        reader.onloadend = () => {
-                          const base64 = reader.result as string;
-                          setUpdatePhotos([base64]);
-                          setUpdatePhoto(base64);
-                        };
-                        reader.readAsDataURL(file);
-                      }
-                    }}
-                    className="hidden"
-                  />
-                  <label 
-                    htmlFor="upload-update-photo"
-                    className="w-full cursor-pointer flex items-center justify-center space-x-1.5 px-3 py-2 border border-dashed border-slate-300 rounded-lg bg-slate-50 hover:bg-slate-100 transition-colors text-slate-600 text-[10.5px] font-bold"
-                  >
-                    <ImageIcon className="h-3.5 w-3.5" />
-                    <span>{updatePhotos.length > 0 ? 'Photo Ready' : 'Upload Image'}</span>
-                  </label>
-                </div>
-              </div>
-
-              {updatePhotos.length > 0 && (
-                <div className="p-2.5 bg-slate-50 border border-slate-150 rounded-lg flex flex-wrap gap-2 text-[10.5px] leading-none">
-                  {updatePhotos.map((photo, pidx) => (
-                    <div key={pidx} className="flex items-center space-x-1 bg-white p-1 rounded border border-slate-200" id={`upload-photo-preview-${pidx}`}>
-                      <img src={photo} className="h-5 w-5 object-cover rounded" alt="Upload preview" />
-                      <span className="text-slate-500 font-mono text-[9px]">Photo {pidx + 1}</span>
-                    </div>
-                  ))}
-                </div>
-              )}
               </div>
 
               <div className="bg-slate-50 px-4 py-3 border-t flex justify-end space-x-2 shrink-0">
@@ -2477,61 +2228,7 @@ export default function SimpleTasksTab({
 
 
 
-                {/* 8. Photo & 9. PDF */}
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <label className="block font-bold text-slate-700 mb-1">Change Photo</label>
-                    <div className="relative">
-                      <input
-                        type="file"
-                        accept="image/*"
-                        id="edit-task-photo"
-                        onChange={e => {
-                          const file = e.target.files?.[0];
-                          if (file) {
-                            const reader = new FileReader();
-                            reader.onloadend = () => {
-                              setEditPhotos([reader.result as string]);
-                            };
-                            reader.readAsDataURL(file);
-                          }
-                        }}
-                        className="hidden"
-                      />
-                      <label 
-                        htmlFor="edit-task-photo"
-                        className="w-full cursor-pointer flex items-center justify-center space-x-1 px-3 py-2 border border-dashed border-slate-300 rounded-lg bg-slate-50 hover:bg-slate-100 transition-colors text-slate-600 text-[11px] font-bold h-[38px]"
-                      >
-                        <ImageIcon className="h-3.5 w-3.5" />
-                        <span>{editPhotos.length > 0 ? 'Photo Selected' : 'Replace Photo'}</span>
-                      </label>
-                    </div>
-                  </div>
-                </div>
 
-                {/* Show short previews of files inside modal while editing */}
-                {editPhotos.length > 0 && (
-                  <div className="p-2.5 bg-slate-50 border border-slate-150 rounded-lg flex flex-wrap gap-3 text-[10.5px]">
-                    {editPhotos.map((photo, idx) => (
-                      <div key={idx} className="flex items-center space-x-1 bg-white p-1 rounded border border-slate-200">
-                        {photo.startsWith('data:') ? (
-                          <img src={photo} className="h-5 w-5 object-cover rounded" alt={`Preview ${idx + 1}`} />
-                        ) : (
-                          <span className="text-emerald-600 font-mono">Original Photo</span>
-                        )}
-                        <span className="text-slate-550 font-mono">Photo {idx + 1}</span>
-                        <button 
-                          type="button" 
-                          onClick={() => setEditPhotos(prev => prev.filter((_, i) => i !== idx))}
-                          className="text-rose-500 hover:text-rose-700 font-extrabold px-1 cursor-pointer"
-                          title="Remove photo"
-                        >
-                          &times;
-                        </button>
-                      </div>
-                    ))}
-                  </div>
-                )}
 
                 {/* 10. Assignee */}
                 <div className="relative" ref={editAssigneeDropdownRef}>
@@ -2677,7 +2374,6 @@ export default function SimpleTasksTab({
                             <th className="px-4 py-3 text-center border border-slate-700 w-24">Status</th>
                             <th className="px-4 py-3 border border-slate-700 w-32">Next Action Date</th>
                             <th className="px-4 py-3 border border-slate-700">Remarks / Message</th>
-                            <th className="px-4 py-3 text-center border border-slate-700 w-24">Photo</th>
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-slate-200 bg-white font-medium text-slate-600">
@@ -2716,44 +2412,6 @@ export default function SimpleTasksTab({
                                         ⏱️ {log.minutes} mins
                                       </span>
                                     </div>
-                                  )}
-                                </td>
-                                <td className="px-4 py-3 text-center border border-slate-200 w-24">
-                                  {log.updateMultiplePhotos && log.updateMultiplePhotos.length > 0 ? (
-                                    <button
-                                      type="button"
-                                      onClick={() => setViewingPhotoUrl(log.updateMultiplePhotos!.join('|'))}
-                                      className="relative h-7 w-7 hover:scale-105 transition-transform cursor-pointer border border-slate-200 rounded overflow-visible inline-block bg-white"
-                                      title="View attached photos"
-                                    >
-                                      <img 
-                                        src={log.updateMultiplePhotos[0]} 
-                                        className="h-full w-full object-cover" 
-                                        alt="Doc Attachment" 
-                                        referrerPolicy="no-referrer"
-                                      />
-                                      {log.updateMultiplePhotos.length > 1 && (
-                                        <span className="absolute -top-1 -right-1 bg-indigo-600 text-white text-[8px] font-extrabold h-4 px-1 rounded-full flex items-center justify-center min-w-4 border border-white z-10 shadow-xs">
-                                          +{log.updateMultiplePhotos.length - 1}
-                                        </span>
-                                      )}
-                                    </button>
-                                  ) : log.updatePhotoUrl ? (
-                                    <button
-                                      type="button"
-                                      onClick={() => setViewingPhotoUrl(log.updatePhotoUrl!)}
-                                      className="h-7 w-7 hover:scale-105 transition-transform cursor-pointer border border-slate-200 rounded overflow-hidden inline-block"
-                                      title="View attached photo"
-                                    >
-                                      <img 
-                                        src={log.updatePhotoUrl} 
-                                        className="h-full w-full object-cover" 
-                                        alt="Doc Attachment" 
-                                        referrerPolicy="no-referrer"
-                                      />
-                                    </button>
-                                  ) : (
-                                    <span className="text-slate-400 font-mono text-[10px]">—</span>
                                   )}
                                 </td>
                               </tr>
@@ -2881,37 +2539,6 @@ export default function SimpleTasksTab({
                   </tbody>
                 </table>
               </div>
-
-              {/* Photos/Attachments inside details if present */}
-              {(gridDetailsTask.photoUrl || (gridDetailsTask.multiplePhotos && gridDetailsTask.multiplePhotos.length > 0)) && (
-                <div className="bg-slate-50 p-3.5 rounded-lg border border-slate-200 space-y-3">
-                  <div className="space-y-1.5">
-                    <p className="text-[10px] text-slate-400 font-extrabold uppercase tracking-wider select-none">Attached Photos</p>
-                    <div className="flex flex-wrap gap-2">
-                      {gridDetailsTask.multiplePhotos && gridDetailsTask.multiplePhotos.length > 0 ? (
-                        gridDetailsTask.multiplePhotos.map((photo, pIdx) => (
-                          <button
-                            key={pIdx}
-                            type="button"
-                            onClick={() => setViewingPhotoUrl(photo)}
-                            className="h-12 w-12 rounded overflow-hidden border border-slate-300 hover:scale-105 transition-transform bg-white p-0.5 cursor-pointer"
-                          >
-                            <img src={photo} alt={`Attachment ${pIdx}`} className="h-full w-full object-cover rounded" referrerPolicy="no-referrer" />
-                          </button>
-                        ))
-                      ) : gridDetailsTask.photoUrl ? (
-                        <button
-                          type="button"
-                          onClick={() => setViewingPhotoUrl(gridDetailsTask.photoUrl!)}
-                          className="h-12 w-12 rounded overflow-hidden border border-slate-300 hover:scale-105 transition-transform bg-white p-0.5 cursor-pointer"
-                        >
-                          <img src={gridDetailsTask.photoUrl} alt="Attachment" className="h-full w-full object-cover rounded" referrerPolicy="no-referrer" />
-                        </button>
-                      ) : null}
-                    </div>
-                  </div>
-                </div>
-              )}
             </div>
 
             {/* Footer */}

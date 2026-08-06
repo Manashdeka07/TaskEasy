@@ -51,10 +51,6 @@ export interface SimpleTask {
   createdBy?: string;
   lastUpdateDate: string;
   lastUpdateRemarks: string;
-  photoUrl?: string; // Task Photo
-  lastUpdatePhotoUrl?: string; // UPDATE PHOTO
-  multiplePhotos?: string[]; // JSON array for multiple add photos (no limit)
-  lastUpdateMultiplePhotos?: string[]; // JSON array for multiple update photos (no limit)
   nextActionDate?: string; // YYYY-MM-DD
 }
 
@@ -67,8 +63,6 @@ export interface SimpleTaskActionLog {
   status: string;
   remarks: string;
   minutes?: string;
-  updatePhotoUrl?: string; // UPDATE PHOTO
-  updateMultiplePhotos?: string[]; // Multiple photos history for logs
   nextActionDate?: string; // YYYY-MM-DD
 }
 
