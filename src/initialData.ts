@@ -166,6 +166,17 @@ export const initialUsers: User[] = [
     isActive: true,
     password: 'DivyaPass!',
   },
+  {
+    id: 'U16',
+    empId: 'EMP-2026-016',
+    name: 'Dummy User',
+    email: 'dummy@workspace.com',
+    mobile: '9876506666',
+    designation: 'Operations Executive',
+    role: 'Employee',
+    isActive: true,
+    password: 'DummyPassword123!',
+  },
 ];
 
 export const initialCategories: Department[] = [

@@ -1,13 +1,19 @@
 import React, { useState } from 'react';
+import { User } from '../types';
 
 interface LoginPageProps {
-  onLogin: () => void;
+  onLogin: (user?: User) => void;
+  users?: User[];
   logo?: string;
 }
 
-export default function LoginPage({ onLogin, logo = 'https://i.ibb.co/MDQGq1Nm/file-00000000f1088208a9ec994c86ab5c03.png' }: LoginPageProps) {
-  const [email, setEmail] = useState('admin@example.com');
-  const [password, setPassword] = useState('password123');
+export default function LoginPage({
+  onLogin,
+  users = [],
+  logo = 'https://i.ibb.co/MDQGq1Nm/file-00000000f1088208a9ec994c86ab5c03.png'
+}: LoginPageProps) {
+  const [email, setEmail] = useState('system.manash@gmail.com');
+  const [password, setPassword] = useState('!Office1@');
   const [error, setError] = useState('');
 
   const getDirectImageUrl = (val: string) => {
@@ -29,11 +35,69 @@ export default function LoginPage({ onLogin, logo = 'https://i.ibb.co/MDQGq1Nm/f
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (email === 'admin@example.com' && password === 'password123') {
-      onLogin();
-    } else {
-      setError('Invalid credentials');
+    setError('');
+
+    const trimmedEmail = email.trim().toLowerCase();
+    const trimmedPassword = password.trim();
+
+    if (!trimmedEmail || !trimmedPassword) {
+      setError('Please enter both email and password.');
+      return;
     }
+
+    // 1. Search in users array
+    const matchedUser = users.find(u => u.email?.toLowerCase() === trimmedEmail);
+
+    if (matchedUser) {
+      if (matchedUser.password && matchedUser.password !== trimmedPassword) {
+        setError('Invalid credentials');
+        return;
+      }
+      onLogin(matchedUser);
+      return;
+    }
+
+    // 2. Fallback check for system.manash@gmail.com
+    if (trimmedEmail === 'system.manash@gmail.com' && trimmedPassword === '!Office1@') {
+      const fallbackUser: User = {
+        id: 'U1',
+        empId: 'EMP-2026-001',
+        name: 'Manash Das',
+        email: 'system.manash@gmail.com',
+        mobile: '9876543210',
+        designation: 'General Manager',
+        role: 'Admin',
+        isActive: true,
+        password: '!Office1@',
+      };
+      onLogin(fallbackUser);
+      return;
+    }
+
+    // 3. Fallback check for dummy user
+    if (trimmedEmail === 'dummy@workspace.com' && trimmedPassword === 'DummyPassword123!') {
+      const dummyUser: User = {
+        id: 'U16',
+        empId: 'EMP-2026-016',
+        name: 'Dummy User',
+        email: 'dummy@workspace.com',
+        mobile: '9876506666',
+        designation: 'Operations Executive',
+        role: 'Employee',
+        isActive: true,
+        password: 'DummyPassword123!',
+      };
+      onLogin(dummyUser);
+      return;
+    }
+
+    // Legacy default admin check fallback
+    if (trimmedEmail === 'admin@example.com' && trimmedPassword === 'password123') {
+      onLogin();
+      return;
+    }
+
+    setError('Invalid credentials');
   };
 
   return (

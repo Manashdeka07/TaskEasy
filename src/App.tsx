@@ -113,6 +113,20 @@ export default function App() {
         }
         return u;
       });
+      const hasDummy = updated.some(u => u.email?.toLowerCase() === 'dummy@workspace.com' || u.name === 'Dummy User');
+      if (!hasDummy) {
+        updated.push({
+          id: 'U16',
+          empId: 'EMP-2026-016',
+          name: 'Dummy User',
+          email: 'dummy@workspace.com',
+          mobile: '9876506666',
+          designation: 'Operations Executive',
+          role: 'Employee',
+          isActive: true,
+          password: 'DummyPassword123!',
+        });
+      }
       return dedupeItems(updated);
     } catch (e) {
       return dedupeItems(initialUsers);
@@ -1555,7 +1569,19 @@ export default function App() {
   };
 
   if (!isAuthenticated) {
-    return <LoginPage onLogin={() => setIsAuthenticated(true)} logo={activeOrg?.logo} />;
+    return (
+      <LoginPage
+        users={users}
+        onLogin={(loggedInUser) => {
+          if (loggedInUser) {
+            setCurrentUser(loggedInUser);
+            setCurrentRole(loggedInUser.role);
+          }
+          setIsAuthenticated(true);
+        }}
+        logo={activeOrg?.logo}
+      />
+    );
   }
 
   return (
