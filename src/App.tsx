@@ -28,6 +28,7 @@ import {
   RotateCcw,
   Sparkles,
   Menu,
+  PanelLeft,
   X,
   ChevronLeft,
   ChevronRight,
@@ -939,9 +940,9 @@ export default function App() {
             {/* Minimize collapse toggle inside Desktop Sidebar */}
             {!isCollapsed && (
               <button
-                onClick={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
+                onClick={() => setIsSidebarCollapsed(true)}
                 className="hidden md:flex items-center justify-center p-1.5 rounded-lg border border-slate-200 bg-slate-50 text-slate-500 hover:text-slate-900 hover:bg-slate-100 cursor-pointer transition-colors shrink-0"
-                title="Collapse Sidebar"
+                title="Hide Left Menu"
               >
                 <ChevronLeft className="h-3.5 w-3.5" />
               </button>
@@ -1610,6 +1611,17 @@ export default function App() {
             <Menu className="h-5 w-5" />
           </button>
 
+          {/* Desktop Left Menu Toggle Button (Show/Hide full left menu) */}
+          <button
+            id="desktop-sidebar-toggle"
+            onClick={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
+            className="hidden md:flex items-center justify-center p-2 -ml-1 rounded-xl text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 border border-slate-200 transition-colors cursor-pointer"
+            aria-label={isSidebarCollapsed ? "Show Left Menu" : "Hide Left Menu"}
+            title={isSidebarCollapsed ? "Show Left Menu" : "Hide Left Menu"}
+          >
+            <PanelLeft className="h-5 w-5" />
+          </button>
+
           {/* View Name Badge on left side */}
           <div className={`flex items-center px-3 py-1.5 rounded-lg border ${getActiveViewBadgeDetails().bg}`}>
             <span className="text-xs font-black uppercase tracking-widest whitespace-nowrap">
@@ -1696,10 +1708,12 @@ export default function App() {
           )}
         </AnimatePresence>
  
-        {/* Permanent Sidebar Menu for Desktop layout (hidden below md breakpoint) */}
-        <aside className={`hidden md:flex flex-col justify-between py-5 px-3.5 shrink-0 border-r text-slate-700 shadow-xs transition-all duration-300 h-[calc(100vh-60px)] sticky top-[60px] overflow-hidden ${isSidebarCollapsed ? 'w-20' : 'w-64'} ${getSidebarBgClass()}`}>
-          {renderSidebarContent(isSidebarCollapsed)}
-        </aside>
+        {/* Permanent Sidebar Menu for Desktop layout (hidden below md breakpoint or when collapsed) */}
+        {!isSidebarCollapsed && (
+          <aside className={`hidden md:flex flex-col justify-between py-5 px-3.5 shrink-0 border-r text-slate-700 shadow-xs transition-all duration-300 h-[calc(100vh-60px)] sticky top-[60px] overflow-hidden w-64 ${getSidebarBgClass()}`}>
+            {renderSidebarContent(false)}
+          </aside>
+        )}
 
         {/* Primary Screen workspace wrapper (With height offsets to fit footer/headers beautifully) */}
         <main className={`flex-1 p-2 sm:p-6 md:p-8 space-y-6 max-h-[calc(100vh-60px)] overflow-y-auto transition-all duration-500 ease-in-out ${getWorkspaceBgClass()}`}>
