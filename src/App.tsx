@@ -269,9 +269,9 @@ export default function App() {
   const [activeRecurringTask, setActiveRecurringTask] = useState<boolean>(() => {
     try {
       const saved = localStorage.getItem('tms_active_recurring_task');
-      return saved !== null ? saved === 'true' : true;
+      return saved !== null ? saved === 'true' : false;
     } catch (e) {
-      return true;
+      return false;
     }
   });
 
