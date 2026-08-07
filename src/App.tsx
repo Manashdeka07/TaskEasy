@@ -107,28 +107,16 @@ export default function App() {
   const [users, setUsers] = useState<User[]>(() => {
     try {
       const saved = localStorage.getItem('tms_users');
-      const loadedUsers: User[] = saved ? JSON.parse(saved) : initialUsers;
-      const updated = loadedUsers.map(u => {
-        if (u.email?.toLowerCase() === 'system.manash@gmail.com') {
-          return { ...u, password: '!Office1@' };
-        }
-        return u;
-      });
-      const hasDummy = updated.some(u => u.email?.toLowerCase() === 'dummy@workspace.com' || u.name === 'Dummy User');
-      if (!hasDummy) {
-        updated.push({
-          id: 'U16',
-          empId: 'EMP-2026-016',
-          name: 'Dummy User',
-          email: 'dummy@workspace.com',
-          mobile: '9876506666',
-          designation: 'Operations Executive',
-          role: 'Employee',
-          isActive: true,
-          password: 'DummyPassword123!',
-        });
+      if (saved) {
+        const loadedUsers: User[] = JSON.parse(saved);
+        return dedupeItems(loadedUsers.map(u => {
+          if (u.email?.toLowerCase() === 'system.manash@gmail.com') {
+            return { ...u, password: '!Office1@' };
+          }
+          return u;
+        }));
       }
-      return dedupeItems(updated);
+      return dedupeItems(initialUsers);
     } catch (e) {
       return dedupeItems(initialUsers);
     }
@@ -958,7 +946,7 @@ export default function App() {
         {!isMobileDrawer && (
           <div className={`shrink-0 px-2 flex items-center justify-between ${isCollapsed ? 'justify-center pb-2' : 'pb-3 border-b border-slate-200/80'}`}>
             {!isCollapsed && (
-              <div className="flex items-center space-x-2 overflow-hidden mr-2 select-none flex-1">
+              <div className="flex items-center space-x-2 overflow-hidden select-none flex-1">
                 {isImageUrl(activeOrg.logo) ? (
                   <div className="h-12 w-full flex items-center overflow-hidden">
                     {renderOrgLogo(activeOrg.logo, "h-12 w-full object-cover object-left")}
@@ -975,17 +963,6 @@ export default function App() {
             )}
             {isCollapsed && (
               <span className="select-none" title={activeOrg.name}>{renderOrgLogo(activeOrg.logo, "h-6 w-6")}</span>
-            )}
-
-            {/* Minimize collapse toggle inside Desktop Sidebar */}
-            {!isCollapsed && (
-              <button
-                onClick={() => setIsSidebarCollapsed(true)}
-                className="hidden md:flex items-center justify-center p-1.5 rounded-lg border border-slate-200 bg-slate-50 text-slate-500 hover:text-slate-900 hover:bg-slate-100 cursor-pointer transition-colors shrink-0"
-                title="Hide Left Menu"
-              >
-                <ChevronLeft className="h-3.5 w-3.5" />
-              </button>
             )}
           </div>
         )}
