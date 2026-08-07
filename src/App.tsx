@@ -216,21 +216,61 @@ export default function App() {
         {
           id: 'C-001',
           name: 'Hindustan Global Services Limited',
-          address: '8th Floor, Embassy Tech Zone, Phase 3, Hinjewadi, Pune 411057',
-          mobile: '9876543210',
+          address: '123 Demo Corporate Plaza, Floor 8, Innovation Park',
+          mobile: '98000-00001',
           email: 'hgs-ops@hindustan-globals.co.in',
           contactPerson: 'Abhishek Roy',
-          contactPersonMobile: '9876512345',
+          contactPersonMobile: '98000-00002',
           status: 'Active'
         },
         {
           id: 'C-002',
           name: 'Capgemini Capital Partners LLC',
-          address: 'Tower A, Godrej Eternia, Sector 34, Chandigarh 160002',
-          mobile: '9876533445',
+          address: '456 Sample Enterprise Hub, Tower B, Commercial District',
+          mobile: '98000-00003',
           email: 'delivery-lead@capgemini-audit.com',
           contactPerson: 'Meera Nair',
-          contactPersonMobile: '9876556789',
+          contactPersonMobile: '98000-00004',
+          status: 'Active'
+        },
+        {
+          id: 'C-003',
+          name: 'SGS Associates',
+          address: '789 Prototype Business Complex, Block A, Central Park',
+          mobile: '98000-00005',
+          email: 'contact@sgs-associates-demo.com',
+          contactPerson: 'Rajesh Verma',
+          contactPersonMobile: '98000-00006',
+          status: 'Active'
+        },
+        {
+          id: 'C-004',
+          name: 'Reliance Industries Ltd',
+          address: '101 Placeholder Heights, Suite 300, Tech Zone',
+          mobile: '98000-00007',
+          email: 'info@reliance-demo-corp.com',
+          contactPerson: 'Sunita Rao',
+          contactPersonMobile: '98000-00008',
+          status: 'Active'
+        },
+        {
+          id: 'C-005',
+          name: 'Tata Consultancy Services',
+          address: '202 Demo Technology Park, Sector 5',
+          mobile: '98000-00009',
+          email: 'support@tcs-demo-services.com',
+          contactPerson: 'Vikram Malhotra',
+          contactPersonMobile: '98000-00010',
+          status: 'Active'
+        },
+        {
+          id: 'C-006',
+          name: 'Infosys Technologies',
+          address: '303 Mock Corporate Center, Floor 2, Financial District',
+          mobile: '98000-00011',
+          email: 'ops@infosys-demo-solutions.com',
+          contactPerson: 'Ananya Sen',
+          contactPersonMobile: '98000-00012',
           status: 'Active'
         }
       ];
