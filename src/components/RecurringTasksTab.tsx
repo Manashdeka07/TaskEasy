@@ -781,7 +781,7 @@ export default function RecurringTasksTab({
 
       {/* Advanced Filter panel matching Simple Tasks style */}
       {showFilters && activeView !== 'recurring-update-log' && (
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-slate-100 p-4 rounded-xl border border-slate-200 text-xs text-slate-700 animate-fadeIn" id="expanded-filters">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 bg-slate-100 p-4 rounded-xl border border-slate-200 text-xs text-slate-700 animate-fadeIn" id="expanded-filters">
           <div>
             <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">category</label>
             <select

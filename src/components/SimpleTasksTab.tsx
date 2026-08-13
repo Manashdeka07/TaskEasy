@@ -1187,7 +1187,7 @@ export default function SimpleTasksTab({
 
       {/* Advanced Filters block */}
       {showFilters && (
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-9 gap-3 bg-slate-100 p-4 rounded-xl border border-slate-200 text-xs text-slate-700 animate-fadeIn">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-slate-100 p-4 rounded-xl border border-slate-200 text-xs text-slate-700 animate-fadeIn">
           <div>
             <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">category</label>
             <SearchableSelect
